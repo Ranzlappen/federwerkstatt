@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Federwerkstatt — Psychothriller, die dich nicht mehr loslassen</title>
+<meta name="description" content="Federwerkstatt — dunkle Psychothriller. Geschichten, die dich nicht mehr loslassen.">
+
+<!-- ELEMENT: Fonts (self-hosted, paths relative to this file) -->
+<style>
+@font-face{
+  font-family:'Cormorant Garamond';
+  src:url('../assets/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+  font-weight:700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Cormorant Garamond';
+  src:url('../assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'EB Garamond';
+  src:url('../assets/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'EB Garamond';
+  src:url('../assets/fonts/eb-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight:400;font-style:italic;font-display:swap;
+}
+@font-face{
+  font-family:'EB Garamond';
+  src:url('../assets/fonts/eb-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight:500;font-style:normal;font-display:swap;
+}
+
+:root{
+  --black:#050505;
+  --black-2:#0a0a0c;
+  --bone:#e0e0e0;
+  --muted:#666677;
+  --dim:#333344;
+  --cyan:#00f0ff;
+  --cyan-hi:#4dffff;
+  --magenta:#ff003c;
+  --magenta-hi:#ff4d79;
+  --f-head:'Cormorant Garamond',Georgia,serif;
+  --f-body:'EB Garamond',Georgia,serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --maxw:1200px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--bone);
+  font-family:var(--f-body);
+  font-size:18px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+::selection{background:var(--magenta);color:#fff}
+
+:focus-visible{
+  outline:2px solid var(--cyan-hi);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+.mono{
+  font-family:var(--f-mono);
+  font-size:.72rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ============================================================
+   ELEMENT: Cyber Grid (background element)
+   ============================================================ */
+.cyber-grid{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  transform:perspective(500px) rotateX(60deg) scale(2.5) translateY(-100px);
+  transform-origin:top;
+  animation:gridMove 20s linear infinite;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%);
+}
+@keyframes gridMove{
+  0%{transform:perspective(500px) rotateX(60deg) scale(2.5) translateY(-100px)}
+  100%{transform:perspective(500px) rotateX(60deg) scale(2.5) translateY(0px)}
+}
+
+/* scanline over everything */
+.scanlines{
+  position:fixed;inset:0;z-index:61;pointer-events:none;opacity:.1;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 2px, transparent 2px 4px);
+}
+
+/* ============================================================
+   ELEMENT: Navigation
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,5vw,56px);
+  background:linear-gradient(180deg,rgba(5,5,5,.9),rgba(5,5,5,0));
+  backdrop-filter:blur(4px);
+  border-bottom:1px solid rgba(0, 240, 255, 0.1);
+}
+.nav.scrolled{background:rgba(5,5,5,.95);border-bottom:1px solid rgba(0, 240, 255, 0.3);box-shadow:0 0 20px rgba(0,240,255,.1)}
+.brand{
+  font-family:var(--f-mono);
+  font-size:.9rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--cyan);display:flex;align-items:center;gap:.55em;
+  font-weight:700;
+  text-shadow:0 0 5px rgba(0,240,255,.5);
+}
+.brand .fleuron{color:var(--magenta);font-size:1.25em;transform:translateY(.05em);text-shadow:0 0 8px rgba(255,0,60,.6)}
+.nav-links{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none}
+.nav-links a{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--bone);position:relative;padding:4px 0;transition:color .25s, text-shadow .25s;
+}
+.nav-links a::before{
+  content:"_";position:absolute;left:-10px;color:var(--magenta);opacity:0;transition:opacity .2s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--cyan);
+  transition:width .3s ease;
+  box-shadow:0 0 8px var(--cyan);
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.4)}
+.nav-links a:hover::before,.nav-links a:focus-visible::before{opacity:1}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
+.nav-toggle{display:none}
+
+/* ============================================================
+   ELEMENT: Glitch (CSS Keyframes)
+   ============================================================ */
+.glitch{
+  position:relative;
+}
+.glitch::before, .glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  opacity:.8;
+}
+.glitch::before{
+  left:2px;
+  text-shadow:-2px 0 var(--magenta);
+  clip-path:inset(20% 0 80% 0);
+  animation:glitch-anim 2s infinite linear alternate-reverse;
+}
+.glitch::after{
+  left:-2px;
+  text-shadow:-2px 0 var(--cyan);
+  clip-path:inset(80% 0 5% 0);
+  animation:glitch-anim-2 3s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim{
+  0%{clip-path:inset(20% 0 80% 0)}
+  20%{clip-path:inset(60% 0 10% 0)}
+  40%{clip-path:inset(40% 0 50% 0)}
+  60%{clip-path:inset(80% 0 5% 0)}
+  80%{clip-path:inset(10% 0 70% 0)}
+  100%{clip-path:inset(30% 0 40% 0)}
+}
+@keyframes glitch-anim-2{
+  0%{clip-path:inset(10% 0 60% 0)}
+  20%{clip-path:inset(30% 0 20% 0)}
+  40%{clip-path:inset(70% 0 10% 0)}
+  60%{clip-path:inset(20% 0 50% 0)}
+  80%{clip-path:inset(50% 0 30% 0)}
+  100%{clip-path:inset(5% 0 80% 0)}
+}
+.glitch-hover:hover{
+  animation:glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+@keyframes glitch-skew{
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-10deg); }
+  40% { transform: skew(10deg); }
+  60% { transform: skew(-5deg); }
+  80% { transform: skew(5deg); }
+  100% { transform: skew(0deg); }
+}
+
+/* ============================================================
+   ELEMENT: Hero
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(90px,14vh,160px) 0 60px;
+  overflow:hidden;
+}
+.hero-inner{position:relative;z-index:2;background:rgba(5,5,5,.4);padding:40px;border-left:4px solid var(--magenta);backdrop-filter:blur(3px)}
+.kicker{margin-bottom:26px;color:var(--cyan);font-weight:700}
+.kicker .dot{color:var(--muted);margin:0 .6em}
+
+.headline{
+  font-family:var(--f-head);
+  font-weight:700;
+  font-size:clamp(2.7rem,8.4vw,6.8rem);
+  line-height:.96;
+  letter-spacing:-.01em;
+  margin-bottom:30px;
+  max-width:16ch;
+  color:#fff;
+}
+.headline em{font-style:normal;color:var(--cyan);position:relative}
+
+.tagline{
+  font-size:clamp(1.05rem,2.3vw,1.5rem);
+  font-style:italic;color:var(--bone);
+  max-width:34ch;margin-bottom:14px;
+}
+.secret-line{
+  font-family:var(--f-mono);
+  font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;
+  margin:6px 0 40px;
+  color:var(--magenta);
+}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{
+  font-family:var(--f-mono);
+  font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:15px 30px;border:1px solid var(--cyan);
+  display:inline-flex;align-items:center;gap:.7em;
+  transition:all .25s;
+  background:rgba(0,240,255,.05);
+  color:var(--cyan);
+  position:relative;
+  overflow:hidden;
+}
+.btn::before{
+  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,240,255,.4),transparent);
+  transition:left .5s;
+}
+.btn:hover::before{left:100%}
+.btn-solid{background:var(--cyan);color:var(--black);border-color:var(--cyan);font-weight:700;box-shadow:0 0 15px rgba(0,240,255,.4)}
+.btn-solid:hover,.btn-solid:focus-visible{
+  background:var(--cyan-hi);border-color:var(--cyan-hi);
+  transform:translateY(-2px);box-shadow:0 0 25px rgba(0,240,255,.6);
+}
+.btn-solid::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}
+
+.btn-ghost:hover,.btn-ghost:focus-visible{
+  background:rgba(0,240,255,.15);border-color:var(--cyan-hi);color:var(--cyan-hi);
+  transform:translateY(-2px);box-shadow:0 0 15px rgba(0,240,255,.3);
+}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+.scroll-hint{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--f-mono);font-size:.62rem;letter-spacing:.3em;color:var(--cyan);
+}
+.scroll-hint .bar{width:2px;height:42px;background:linear-gradient(var(--cyan),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.3);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top;box-shadow:0 0 8px var(--cyan)}}
+
+/* ============================================================
+   ELEMENT: Neuerscheinung
+   ============================================================ */
+.neu{
+  padding:120px 0;position:relative;z-index:2;
+  border-top:1px dashed rgba(255,0,60,.3);
+  background:linear-gradient(180deg,rgba(5,5,5,.8),transparent);
+}
+.neu-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:840px){.neu-grid{grid-template-columns:1fr;gap:40px}}
+.neu-book{
+  aspect-ratio:2/3;background:linear-gradient(135deg,#111,#222);border:1px solid var(--dim);
+  border-radius:2px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.8), 0 0 20px rgba(0,240,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-mono);color:var(--muted);letter-spacing:.1em;font-size:.8rem;
+  overflow:hidden;
+}
+.neu-book::after{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 5%,rgba(255,255,255,.02) 95%,rgba(0,0,0,.4) 100%);
+  pointer-events:none;
+}
+.neu-book::before{
+  content:"[DATA_MISSING]";position:absolute;color:var(--magenta);font-size:1rem;font-weight:700;
+  text-shadow:0 0 8px rgba(255,0,60,.5);
+}
+.neu-content h2{font-family:var(--f-head);font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:12px 0 20px;font-weight:700;color:var(--bone)}
+.neu-content p{margin-bottom:20px;color:#aaa}
+.quote-box{
+  padding:24px;border-left:2px solid var(--magenta);background:rgba(255,0,60,.05);
+  margin:30px 0;font-style:italic;font-size:1.1rem;color:var(--bone);
+}
+.quote-box footer{font-family:var(--f-mono);font-size:.7rem;font-style:normal;margin-top:12px;color:var(--magenta);letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   ELEMENT: Bücher-Raster
+   ============================================================ */
+.books{padding:80px 0;position:relative;z-index:2}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:50px;border-bottom:1px solid rgba(0,240,255,.2);padding-bottom:16px}
+.sec-head h2{font-family:var(--f-mono);font-size:1.4rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;text-shadow:0 0 10px rgba(0,240,255,.3)}
+.sec-head .all{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);transition:color .2s;text-decoration:none}
+.sec-head .all:hover{color:var(--magenta);text-shadow:0 0 8px rgba(255,0,60,.5)}
+.b-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px}
+.b-card{
+  display:block;group;
+  padding:20px;background:rgba(10,10,12,.6);border:1px solid var(--dim);
+  transition:all .3s ease;position:relative;
+}
+.b-card:hover{
+  border-color:var(--cyan);background:rgba(0,240,255,.05);
+  transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.5), 0 0 15px rgba(0,240,255,.2);
+}
+.b-card::before{
+  content:"";position:absolute;top:0;left:0;width:10px;height:10px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);opacity:0;transition:opacity .3s;
+}
+.b-card::after{
+  content:"";position:absolute;bottom:0;right:0;width:10px;height:10px;border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan);opacity:0;transition:opacity .3s;
+}
+.b-card:hover::before,.b-card:hover::after{opacity:1}
+.b-card .cover{
+  aspect-ratio:2/3;background:#111;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-mono);font-size:.7rem;color:var(--dim);border:1px dashed var(--dim);
+}
+.b-card:hover .cover{border-color:var(--cyan);color:var(--cyan)}
+.b-card h3{font-family:var(--f-head);font-size:1.6rem;line-height:1.2;margin:0 0 6px;color:var(--bone);transition:color .3s}
+.b-card:hover h3{color:var(--cyan)}
+.b-card .meta{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   ELEMENT: Stimmen (Reviews)
+   ============================================================ */
+.stimmen{padding:100px 0;background:rgba(5,5,5,.9);position:relative;z-index:2;border-top:1px solid var(--dim);border-bottom:1px solid var(--dim)}
+.stimmen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+.review{padding:30px;background:linear-gradient(135deg,rgba(20,20,24,.8),rgba(10,10,12,.9));border-left:1px solid var(--magenta);position:relative}
+.review::before{content:"\"";position:absolute;top:10px;right:20px;font-family:var(--f-head);font-size:4rem;color:rgba(255,0,60,.1);line-height:1}
+.review p{font-size:1.15rem;font-style:italic;margin-bottom:20px;color:#ccc}
+.review footer{font-family:var(--f-mono);font-size:.75rem;color:var(--magenta);letter-spacing:.1em;text-transform:uppercase}
+.review footer span{color:var(--muted)}
+
+/* ============================================================
+   ELEMENT: Newsletter
+   ============================================================ */
+.news{padding:120px 0;text-align:center;position:relative;z-index:2}
+.news-inner{max-width:600px;margin:0 auto;padding:50px;background:rgba(10,10,12,.8);border:1px solid var(--cyan);box-shadow:0 0 30px rgba(0,240,255,.05);position:relative}
+.news-inner::before{content:"[SUBSCRIBE]";position:absolute;top:-10px;left:20px;background:var(--black);padding:0 10px;font-family:var(--f-mono);font-size:.7rem;color:var(--cyan);letter-spacing:.2em}
+.news h2{font-family:var(--f-head);font-size:2.8rem;margin:0 0 16px;color:var(--bone)}
+.news p{color:#aaa;margin-bottom:30px}
+.form-group{display:flex;gap:10px;justify-content:center}
+@media(max-width:480px){.form-group{flex-direction:column}}
+.news input[type="email"]{
+  flex:1;background:rgba(0,0,0,.5);border:1px solid var(--dim);padding:14px 20px;
+  font-family:var(--f-mono);font-size:.9rem;color:var(--bone);transition:border-color .3s;
+}
+.news input[type="email"]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,.2)}
+.news button{cursor:pointer}
+
+/* ============================================================
+   ELEMENT: Footer
+   ============================================================ */
+.foot{
+  padding:60px 0 40px;border-top:1px solid var(--dim);
+  font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.05em;
+  position:relative;z-index:2;background:var(--black);
+}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:40px}
+.foot-col h4{color:var(--bone);font-size:.85rem;margin:0 0 16px;letter-spacing:.15em;text-transform:uppercase}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col a{transition:color .2s}
+.foot-col a:hover{color:var(--cyan);text-shadow:0 0 5px rgba(0,240,255,.4)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.05)}
+.sys-status{display:flex;align-items:center;gap:8px;color:var(--cyan)}
+.sys-status::before{content:"";display:block;width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Konzept caption (internal only) */
+.konz-cap{
+  position:fixed;bottom:20px;right:20px;z-index:90;
+  background:rgba(0,0,0,.8);border:1px solid var(--magenta);
+  padding:10px 16px;border-radius:2px;
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;color:var(--bone);
+  display:flex;align-items:center;gap:12px;backdrop-filter:blur(4px);
+}
+.konz-cap a{color:var(--magenta);text-decoration:none;border-bottom:1px solid var(--magenta);transition:all .2s}
+.konz-cap a:hover{color:#fff;border-color:#fff;text-shadow:0 0 8px var(--magenta)}
+</style>
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="scanlines"></div>
+
+<nav class="nav">
+  <div class="brand"><span class="fleuron">#</span> SYS.FW</div>
+  <ul class="nav-links">
+    <li><a href="#neu">Init</a></li>
+    <li><a href="#buecher">Logs</a></li>
+    <li><a href="#stimmen">Data</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker"><span class="mono">STATUS</span> <span class="dot">///</span> <span class="mono">ONLINE</span></div>
+      <h1 class="headline glitch glitch-hover" data-text="Geschichten, die dich nicht mehr loslassen.">
+        Geschichten, die dich <em>nicht</em> mehr loslassen.
+      </h1>
+      <p class="tagline">Psychologische Spannung. Technologische Abgründe. Wenn der Code deines Lebens gehackt wird.</p>
+      <p class="secret-line">>_ ACCESS GRANTED</p>
+
+      <div class="cta-row">
+        <a href="#neu" class="btn btn-solid">
+          Aktueller Fall <span class="arr">→</span>
+        </a>
+        <a href="#buecher" class="btn btn-ghost">
+          Archiv <span class="arr">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="bar"></div>
+      SCROLL_DOWN
+    </div>
+  </header>
+
+  <section id="neu" class="neu">
+    <div class="neu-grid">
+      <div class="neu-book">
+        <span>COVER_RENDER_ERR</span>
+      </div>
+      <div class="neu-content">
+        <div class="kicker">NEUERSCHEINUNG <span class="dot">/</span> 2026</div>
+        <h2>Der Algorithmus des Bösen</h2>
+        <p>Ein brillanter Coder findet ein verstecktes Skript in der Infrastruktur der Stadt. Es sagt Todesfälle voraus – mit unheimlicher Präzision. Doch als sein eigener Name im Code auftaucht, beginnt ein Wettlauf gegen eine Maschine, die keinen Fehler macht.</p>
+        <div class="quote-box">
+          <p>„Ein atemloser Trip durch die dunklen Ecken des Netzes und der menschlichen Psyche. Cyberpunk trifft High-End-Thriller.“</p>
+          <footer>— Neon Magazin</footer>
+        </div>
+        <a href="#" class="btn btn-ghost">Fallakte öffnen <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="buecher" class="books">
+    <header class="sec-head">
+      <h2>// Archivierte Fälle</h2>
+      <a href="#" class="all">Alle anzeigen →</a>
+    </header>
+    <div class="b-grid">
+      <a href="#" class="b-card">
+        <div class="cover">IMG_DATA_01</div>
+        <div class="meta">Thriller · 2025</div>
+        <h3>Toter Winkel im System</h3>
+      </a>
+      <a href="#" class="b-card">
+        <div class="cover">IMG_DATA_02</div>
+        <div class="meta">Psychothriller · 2024</div>
+        <h3>Ghost in the Wire</h3>
+      </a>
+      <a href="#" class="b-card">
+        <div class="cover">IMG_DATA_03</div>
+        <div class="meta">Novelle · 2023</div>
+        <h3>Das Echo-Protokoll</h3>
+      </a>
+      <a href="#" class="b-card">
+        <div class="cover">IMG_DATA_04</div>
+        <div class="meta">Kurzgeschichte · 2023</div>
+        <h3>Null-Tag-Exploit</h3>
+      </a>
+    </div>
+  </section>
+
+  <section id="stimmen" class="stimmen">
+    <div class="stimmen-grid">
+      <blockquote class="review">
+        <p>Düster, smart und beängstigend realistisch. Man liest diese Bücher nicht, man wird von ihnen assimiliert.</p>
+        <footer>Reviewer_89 <span>/</span> DarkNet Forum</footer>
+      </blockquote>
+      <blockquote class="review">
+        <p>Eine Meisterklasse in Spannung. Jeder Plot-Twist sitzt wie ein perfekt ausgeführter Hack. Absolut empfehlenswert.</p>
+        <footer>K.M. <span>/</span> Code & Crime Blog</footer>
+      </blockquote>
+      <blockquote class="review">
+        <p>Ich habe nach dem Lesen mein WLAN ausgeschaltet und die Webcam überklebt. So muss ein moderner Thriller sein.</p>
+        <footer>Lese-Sucht <span>/</span> Magazin</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="news">
+    <div class="news-inner">
+      <h2>System-Update abonnieren</h2>
+      <p>Trag dich in das Protokoll ein, um bei neuen Releases und exklusiven Hintergründen sofort benachrichtigt zu werden. Kein Spam, nur Code-Injects.</p>
+      <form class="form-group" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="email@adresse.de" required>
+        <button type="submit" class="btn btn-solid">Connect <span class="arr">→</span></button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>System</h4>
+        <ul>
+          <li><a href="#">Archiv</a></li>
+          <li><a href="#">Autor</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Federwerkstatt</span>
+      <div class="sys-status">SYS.FW SECURE</div>
+    </div>
+  </div>
+</footer>
+
+<div class="konz-cap">
+  <span><strong>Konzept F</strong> · Cyberpunk</span>
+  <a href="index.html">Zurück zur Auswahl</a>
+</div>
+
+<script>
+// Simple script to toggle nav styling on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+</script>
+</body>
+</html>
