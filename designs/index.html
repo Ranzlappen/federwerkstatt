@@ -46,6 +46,9 @@
   .sw-d::after{content:"❀";position:absolute;right:15px;top:8px;color:#e3719a;font-size:1.6rem;opacity:.95}
   .sw-e{background:linear-gradient(150deg,#33240f,#3d2a18 55%,#221710);border-bottom:1px solid #b98a3e}
   .sw-e::after{content:"⚙";position:absolute;right:14px;top:7px;color:#d9b876;font-size:1.6rem;opacity:.95}
+  .sw-f{background:linear-gradient(180deg,#0a0a0c,#101018);border-bottom:1px solid #00f0ff; position:relative; overflow:hidden;}
+  .sw-f::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,240,255,.1) 1px,transparent 1px),linear-gradient(0deg,rgba(0,240,255,.1) 1px,transparent 1px);background-size:20px 20px;transform:perspective(200px) rotateX(60deg) scale(2);transform-origin:bottom}
+  .sw-f::after{content:"#";position:absolute;right:14px;top:8px;color:#ff003c;font-size:1.4rem;font-family:var(--mono);font-weight:700}
   .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
   .card h2{font-family:"Cormorant";font-weight:700;font-size:1.7rem;margin:0;display:flex;align-items:baseline;gap:.5ch}
   .card h2 small{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
@@ -58,7 +61,7 @@
     font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
     border:1px solid var(--accent,#7fa99b);color:var(--accent,#7fa99b);padding:10px 16px;border-radius:8px;transition:all .2s}
   .open:hover{background:var(--accent,#7fa99b);color:#0a0c0d}
-  .card.a{--accent:var(--wald)} .card.b{--accent:var(--crimson)} .card.c{--accent:var(--brass)} .card.d{--accent:#e3719a} .card.e{--accent:#c79a4e}
+  .card.a{--accent:var(--wald)} .card.b{--accent:var(--crimson)} .card.c{--accent:var(--brass)} .card.d{--accent:#e3719a} .card.e{--accent:#c79a4e} .card.f{--accent:#00f0ff}
   .mix{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0e1112,#0b0e0f);padding:28px;margin:0 0 70px}
   .mix h3{font-family:"Cormorant";font-weight:700;font-size:1.8rem;margin:0 0 .4em}
   .mix p{color:#c4cac8;margin:.2em 0}
@@ -74,10 +77,10 @@
   </header>
 
   <section class="hero">
-    <span class="kick">Fünf eigenständige Richtungen</span>
+    <span class="kick">Sechs eigenständige Richtungen</span>
     <h1>Entwürfe zur Auswahl</h1>
-    <p class="lead">Fünf eigenständige Startseiten – drei im Geist des Psychothrillers (düster, filmisch,
-      hochwertig), eine helle, blühende Frühlings-Variante und eine warme, rustikale Werkstatt mit sich
+    <p class="lead">Sechs eigenständige Startseiten – drei im Geist des Psychothrillers (düster, filmisch,
+      hochwertig), eine helle, blühende Frühlings-Variante, eine warme, rustikale Werkstatt und eine Cyberpunk-Technik-Version mit sich
       drehenden Zahnrädern. Jeder Entwurf ist aus klar benannten <em>Bausteinen</em> aufgebaut, damit sich
       die schönsten Teile verschiedener Entwürfe später zu einem finalen Design zusammenführen lassen.</p>
     <p class="note">Der Name der Autorin bleibt bewusst ungenannt – Marke ist „Federwerkstatt“.</p>
@@ -152,6 +155,20 @@
           <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
         </ul>
         <a class="open" href="concept-e-werkbank.html">Ansehen →</a>
+      </div>
+    </article>
+    <!-- Concept F -->
+    <article class="card f">
+      <div class="swatch sw-f"><span class="label">Konzept F · Cyberpunk</span></div>
+      <div class="body">
+        <h2>Cyberpunk <small>tech</small></h2>
+        <p class="desc">Futuristische Tech-Ästhetik mit tiefen Schwarz-, Neon-Cyan- und Magenta-Tönen. Mit
+          Cyber-Grid und Glitch-Animationen auf Typografie und Hover-Effekten.</p>
+        <ul class="els">
+          <li class="sig">Cyber-Grid</li><li class="sig">Glitch</li><li>Navigation</li>
+          <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
+        </ul>
+        <a class="open" href="concept-f-cyberpunk.html">Ansehen →</a>
       </div>
     </article>
   </section>
