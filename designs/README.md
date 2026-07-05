@@ -1,8 +1,9 @@
 # Federwerkstatt — Entwurfsgalerie (design showcase)
 
-Six self-contained landing-page concepts to choose from — three atmospheric
-**psychological-thriller** directions, one bright **spring / blossom** counterpoint, and
-one warm **rustic workshop** with turning gears + scroll animations. They are **showcase
+Nine self-contained landing-page concepts to choose from — three atmospheric
+**psychological-thriller** directions, one bright **spring / blossom** counterpoint,
+one warm **rustic workshop**, a futuristic **cyberpunk**, a classic **ink & typewriter**,
+an ethereal **magic** theme, and a minimalist **origami/paper** concept. They are **showcase
 mockups**, not wired into the live site — open them directly in a browser. Branding is
 **Federwerkstatt**; the author's real name appears nowhere (placeholder book titles +
 invented review blurbs are used).
@@ -19,6 +20,9 @@ Open **`index.html`** for the gallery (links all six + the element legend).
 | `concept-d-bluete.html` | **Blüte** | Bright spring / blossom | Falling **petals** (Blütenregen) + blooming palette |
 | `concept-e-werkbank.html` | **Werkbank** | Warm rustic wood/leather workshop | Turning brass **cogs** + **parallax backdrop** + scroll-reveal |
 | `concept-f-cyberpunk.html` | **Cyberpunk** | Futuristic cyberpunk, tech glitch | **Glitch** animation + **Cyber Grid** |
+| `concept-g-tinte.html` | **Tinte** | Classic literary, typewriter | Interactive **ink drops** + **typewriter** effect |
+| `concept-h-magie.html` | **Magie** | Ethereal, mysterious fantasy | Floating **magic dust** + **3D tilt** book cards |
+| `concept-i-papier.html` | **Papier** | Clean, minimalist origami | Rotating **origami backdrop** + **3D paper-fold reveal** |
 
 ## Mix-and-match
 
