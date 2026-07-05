@@ -61,7 +61,19 @@
     font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
     border:1px solid var(--accent,#7fa99b);color:var(--accent,#7fa99b);padding:10px 16px;border-radius:8px;transition:all .2s}
   .open:hover{background:var(--accent,#7fa99b);color:#0a0c0d}
-  .card.a{--accent:var(--wald)} .card.b{--accent:var(--crimson)} .card.c{--accent:var(--brass)} .card.d{--accent:#e3719a} .card.e{--accent:#c79a4e} .card.f{--accent:#00f0ff}
+  .sw-g{background:linear-gradient(135deg,#fdfbf7,#f5f2eb);border-bottom:1px solid #2a3a54; position:relative; overflow:hidden;}
+  .sw-g::before{content:"";position:absolute;width:40px;height:40px;background:#2a3a54;border-radius:50%;top:-10px;left:20px;filter:blur(8px);opacity:0.4;}
+  .sw-g::after{content:"✒";position:absolute;right:14px;top:8px;color:#2a3a54;font-size:1.6rem;opacity:.95}
+
+  .sw-h{background:radial-gradient(circle at 50% 100%, #1a1005, #090614);border-bottom:1px solid #d9a05b; position:relative;}
+  .sw-h::before{content:"";position:absolute;width:10px;height:10px;background:#f5c78a;border-radius:50%;top:30px;left:40px;box-shadow:0 0 10px #f5c78a;}
+  .sw-h::after{content:"✧";position:absolute;right:14px;top:8px;color:#d9a05b;font-size:1.6rem;opacity:.95}
+
+  .sw-i{background:linear-gradient(135deg,#fff 0%,#f5f5f5 50%,#e0e0e0 100%);border-bottom:1px solid #e53935; position:relative;}
+  .sw-i::before{content:"";position:absolute;width:200%;height:200%;background:linear-gradient(225deg,rgba(255,255,255,0.8),rgba(200,200,200,0.2));transform:rotate(15deg);top:-50%;left:-50%;}
+  .sw-i::after{content:"⬡";position:absolute;right:14px;top:8px;color:#e53935;font-size:1.6rem;opacity:.95}
+
+  .card.a{--accent:var(--wald)} .card.b{--accent:var(--crimson)} .card.c{--accent:var(--brass)} .card.d{--accent:#e3719a} .card.e{--accent:#c79a4e} .card.f{--accent:#00f0ff} .card.g{--accent:#2a3a54} .card.h{--accent:#d9a05b} .card.i{--accent:#e53935}
   .mix{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0e1112,#0b0e0f);padding:28px;margin:0 0 70px}
   .mix h3{font-family:"Cormorant";font-weight:700;font-size:1.8rem;margin:0 0 .4em}
   .mix p{color:#c4cac8;margin:.2em 0}
@@ -169,6 +181,48 @@
           <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
         </ul>
         <a class="open" href="concept-f-cyberpunk.html">Ansehen →</a>
+      </div>
+    </article>
+    <!-- Concept G -->
+    <article class="card g">
+      <div class="swatch sw-g"><span class="label">Konzept G · Tinte</span></div>
+      <div class="body">
+        <h2>Tinte <small>literarisch</small></h2>
+        <p class="desc">Klassisch, literarisches Design in Creme und Indigoblau. Mit interaktiven Tintenklecksen
+          die dem Mauszeiger folgen, sowie einem Schreibmaschinen-Text-Effekt.</p>
+        <ul class="els">
+          <li class="sig">Interaktive Tinte</li><li class="sig">Typewriter</li><li>Navigation</li>
+          <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
+        </ul>
+        <a class="open" href="concept-g-tinte.html">Ansehen →</a>
+      </div>
+    </article>
+    <!-- Concept H -->
+    <article class="card h">
+      <div class="swatch sw-h"><span class="label">Konzept H · Magie</span></div>
+      <div class="body">
+        <h2>Magie <small>ätherisch</small></h2>
+        <p class="desc">Mystisches, ätherisches Fantasy-Design. Umgebender fliegender Magie-Staub
+          und interaktive 3D-Kippeffekte (Tilt) auf den Buch-Covern.</p>
+        <ul class="els">
+          <li class="sig">Magie-Staub</li><li class="sig">3D-Tilt</li><li>Navigation</li>
+          <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
+        </ul>
+        <a class="open" href="concept-h-magie.html">Ansehen →</a>
+      </div>
+    </article>
+    <!-- Concept I -->
+    <article class="card i">
+      <div class="swatch sw-i"><span class="label">Konzept I · Papier</span></div>
+      <div class="body">
+        <h2>Papier <small>minimal</small></h2>
+        <p class="desc">Strukturiertes und minimalistisches Origami-Motto. Die einzelnen Sektionen
+          klappen sich per 3D-Animation beim Herunterscrollen wie Papier auf.</p>
+        <ul class="els">
+          <li class="sig">Origami-Falten</li><li class="sig">Papier-Reveal</li><li>Navigation</li>
+          <li>Hero</li><li>Neuerscheinung</li><li>Bücher-Raster</li><li>Stimmen</li><li>Newsletter</li><li>Footer</li>
+        </ul>
+        <a class="open" href="concept-i-papier.html">Ansehen →</a>
       </div>
     </article>
   </section>
