@@ -1,15 +1,14 @@
 # Federwerkstatt — Entwurfsgalerie (design showcase)
 
-Ten self-contained landing-page concepts to choose from — three atmospheric
+Nine self-contained landing-page concepts to choose from — three atmospheric
 **psychological-thriller** directions, one bright **spring / blossom** counterpoint,
 one warm **rustic workshop**, a futuristic **cyberpunk**, a classic **ink & typewriter**,
-an ethereal **magic** theme, a minimalist **origami/paper** concept, and an immersive
-**page-turning book**. They are **showcase
+an ethereal **magic** theme, and a minimalist **origami/paper** concept. They are **showcase
 mockups**, not wired into the live site — open them directly in a browser. Branding is
 **Federwerkstatt**; the author's real name appears nowhere (placeholder book titles +
 invented review blurbs are used).
 
-Open **`index.html`** for the gallery (links all ten + the element legend).
+Open **`index.html`** for the gallery (links all six + the element legend).
 
 ## Concepts
 
@@ -24,7 +23,6 @@ Open **`index.html`** for the gallery (links all ten + the element legend).
 | `concept-g-tinte.html` | **Tinte** | Classic literary, typewriter | Interactive **ink drops** + **typewriter** effect |
 | `concept-h-magie.html` | **Magie** | Ethereal, mysterious fantasy | Floating **magic dust** + **3D tilt** book cards |
 | `concept-i-papier.html` | **Papier** | Clean, minimalist origami | Rotating **origami backdrop** + **3D paper-fold reveal** |
-| `concept-j-blaettern.html` | **Blättern** | Immersive editorial book | Responsive **3D page turns** via wheel, swipe, buttons + keys |
 
 ## Mix-and-match
 
